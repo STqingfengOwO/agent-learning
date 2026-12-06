@@ -1,0 +1,6 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+~$*
+Agent方向本科生学习任务.docx
