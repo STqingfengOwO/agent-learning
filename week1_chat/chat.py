@@ -19,5 +19,5 @@ while True:
         break
     messages.append({"role":"user","content":user_input}) #messages是列表，加入的应该是字典，而不是列表
     reply=ask(messages)
-    messages.append({"role":"assistant","content":reply})
+    #messages.append({"role":"assistant","content":reply})
     print("AI：",reply)
