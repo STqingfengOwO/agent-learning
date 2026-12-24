@@ -11,7 +11,7 @@ text = "张三，20岁，在苏州大学未来校区上学,苏州，家住山东
 prompt = f"把这段话里的信息抽成 JSON：{text}"
 
 messages=[
-    {"role": "system", "content": "你是一个信息抽取器，只输出 JSON，不要代码块标记，不要解释文字。"},
+    {"role": "system", "content": "你是一个信息抽取器，只输出 JSON，不要代码块标记，不要解释文字。JSON 必须且只能包含这些键：name, age, school, city, hometown, job, major。"},
 
     # few-shot：固定字段名和格式
     {"role": "user", "content": "李四，30岁，上海，产品经理"},
