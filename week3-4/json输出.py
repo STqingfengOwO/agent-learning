@@ -16,7 +16,7 @@ class Person(BaseModel):
     school: str
     city: str
     hometown: str
-    occupation: str
+    job: str
     major: str
 
 text = "张三，20岁，在苏州大学未来校区上学,苏州，家住山东，是一名大学生，学习人工智能"
