@@ -7,11 +7,22 @@ client = OpenAI(
     base_url="https://api.deepseek.com",
 )
 
+from pydantic import BaseModel
+
+class Person(BaseModel):
+    name: str
+    age: int
+    school: str
+    city: str
+    hometown: str
+    job: str
+    major: str
+
 text = "张三，20岁，在苏州大学未来校区上学,苏州，家住山东，是一名大学生，学习人工智能"
 prompt = f"把这段话里的信息抽成 JSON：{text}"
 
 messages=[
-    {"role": "system", "content": "你是一个信息抽取器，只输出 JSON，不要代码块标记，不要解释文字。JSON 必须且只能包含这些键：name, age, school, city, hometown, job, major。"},
+    {"role": "system", "content": "你是一个信息抽取器，只输出 JSON，不要代码块标记，不要解释文字。"},
 
     # few-shot：固定字段名和格式
     {"role": "user", "content": "李四，30岁，上海，产品经理"},
@@ -31,14 +42,13 @@ resp = client.chat.completions.create(
 print(resp.choices[0].message.content)
 
 #验证JSON格式
-import json
+from pydantic import ValidationError
 
 content = resp.choices[0].message.content
 try:
-    data = json.loads(content)
-    print("解析成功:", data)
-    print("字段:", list(data.keys()))
-    print("age 类型:", type(data.get("age")).__name__)
-except json.JSONDecodeError as e:
-    print("解析失败:", e)
-    print("原文:", repr(content))
+    person = Person.model_validate_json(content)
+    print(person)
+except ValidationError as e:
+    print("校验失败:")
+    print(e)
+    print("原文:", content)
