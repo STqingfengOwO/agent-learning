@@ -15,3 +15,15 @@ resp = client.chat.completions.create(
     messages=[{"role": "user", "content": prompt}],
 )
 print(resp.choices[0].message.content)
+#验证JSON格式
+import json
+
+content = resp.choices[0].message.content
+try:
+    data = json.loads(content)
+    print("解析成功:", data)
+    print("字段:", list(data.keys()))
+    print("age 类型:", type(data.get("age")).__name__)
+except json.JSONDecodeError as e:
+    print("解析失败:", e)
+    print("原文:", repr(content))
