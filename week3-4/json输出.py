@@ -26,6 +26,7 @@ messages=[
 resp = client.chat.completions.create(
     model="deepseek-chat",
     messages=messages,
+    response_format={"type": "json_object"},#内置格式
 )
 print(resp.choices[0].message.content)
 
